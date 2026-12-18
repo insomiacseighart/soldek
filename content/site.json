@@ -24,6 +24,12 @@
       "subtitle": "What I have read",
       "label": "Review",
       "about": "Books I have read and what I think of them."
+    },
+    "novel": {
+      "title": "Project 1",
+      "subtitle": "A serialised novel",
+      "label": "Chapter",
+      "about": "A story I am writing, posted chapter by chapter."
     }
   },
   "music": {

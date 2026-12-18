@@ -4,6 +4,7 @@
   content/notes/*.tex   LaTeX notes   -> content/notes/markdown/*.md -> site/notes/<slug>.html
   content/notes/*.md    Markdown notes (used as-is)                -> site/notes/<slug>.html
   content/reviews/*.md  Book reviews                               -> site/reviews/<slug>.html
+  content/novel/*.md    Novel chapters (Project 1)                 -> site/novel/<slug>.html
   content/music/*       Audio (mp3/ogg/m4a/wav/flac)               -> site/music/audio/
   content/site.json     Home text, section text, track titles
 
@@ -17,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT, OUT = ROOT / "content", ROOT / "site"
 CFG = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
+SECTIONS = ["notes", "music", "reviews", "novel"]  # order on the home page
 AUDIO_EXT = {".mp3", ".ogg", ".m4a", ".wav", ".flac", ".opus"}
 esc = html.escape
 
@@ -118,6 +120,19 @@ def collect_reviews():
     return items
 
 
+def collect_novel():
+    items = []
+    for p in sorted((CONTENT / "novel").glob("*")):
+        if p.suffix not in (".md", ".tex"):
+            continue
+        fmt = "latex" if p.suffix == ".tex" else "markdown"
+        m = meta(p) if fmt == "markdown" else {"title": "", "author": "", "date": "", "badge": ""}
+        body = demote(pandoc([str(p), "-f", fmt, "-t", "html5", "--katex"]))
+        items.append(dict(m, slug=slug_of(p), body=body, title=m["title"] or slug_of(p).replace("-", " ").title(),
+                          author="", date=""))
+    return items
+
+
 def collect_music():
     info = CFG.get("music", {})
     items = []
@@ -143,9 +158,10 @@ def home(counts):
     intro = "".join(f"<p>{esc(p)}</p>" for p in CFG["intro"])
     tags = ('<div class="tags">' + "".join(f'<span class="badge">{esc(t)}</span>' for t in CFG["interests"]) + "</div>"
             if CFG.get("interests") else "")
-    unit = {"notes": ("note", "notes"), "music": ("track", "tracks"), "reviews": ("review", "reviews")}
+    unit = {"notes": ("note", "notes"), "music": ("track", "tracks"), "reviews": ("review", "reviews"),
+            "novel": ("chapter", "chapters")}
     cards = []
-    for i, key in enumerate(["notes", "music", "reviews"], 1):
+    for i, key in enumerate(SECTIONS, 1):
         n = counts[key]
         cards.append(card(f"{key}/index.html", f"Section {i}", secs[key]["title"], f"{n} {unit[key][n != 1]}"))
     write(OUT / "index.html", head(CFG["name"], 0) + f"""<body>
@@ -185,6 +201,7 @@ def reader(key, items, i):
             else f'<a class="btn btn-soft" href="index.html">{ICON["list"]}<span>{esc(s["title"])}</span></a>')
     nxt = (f'<a class="btn btn-soft" href="{esc(items[i+1]["slug"])}.html"><span>Next</span>{ICON["next"]}</a>' if i + 1 < len(items)
            else f'<a class="btn btn-soft" href="../index.html"><span>Home</span>{ICON["home"]}</a>')
+    heading = f'{label} {i + 1}: {it["title"]}' if key == "novel" else it["title"]
     by = it.get("author") and f'By: {it["author"]}' or it.get("date") or ""
     byline = f'<p class="byline">{esc(by)}</p>' if by else ""
     write(OUT / key / f'{it["slug"]}.html', head(f'{it["title"]} — {CFG["name"]}', 1, math=True) + f"""<body>
@@ -200,7 +217,7 @@ def reader(key, items, i):
 </dialog>
 <main class="reader">
 <article class="prose">
-<header><h1>{esc(it["title"])}</h1>{byline}</header>
+<header><h1>{esc(heading)}</h1>{byline}</header>
 {it["body"]}
 </article>
 <div class="pager">{prev}<span class="pos">{esc(label)} {i + 1}</span>{nxt}</div>
@@ -226,9 +243,9 @@ def main():
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / ".nojekyll").touch()
 
-    notes, reviews, music = collect_notes(), collect_reviews(), collect_music()
+    notes, reviews, music, novel = collect_notes(), collect_reviews(), collect_music(), collect_novel()
 
-    for key, items in (("notes", notes), ("reviews", reviews)):
+    for key, items in (("notes", notes), ("reviews", reviews), ("novel", novel)):
         label = CFG["sections"][key]["label"]
         section_index(key, items, "\n".join(
             card(f'{x["slug"]}.html', f"{label} {n}", x["title"], x.get("badge", "")) for n, x in enumerate(items, 1)))
@@ -244,8 +261,8 @@ def main():
                            attrs=f' data-src="audio/{esc(t["file"].name)}"'))
     section_index("music", music, "\n".join(tcards), PLAYER)
 
-    home({"notes": len(notes), "music": len(music), "reviews": len(reviews)})
-    print(f"Built site/: {len(notes)} notes, {len(music)} tracks, {len(reviews)} reviews")
+    home({"notes": len(notes), "music": len(music), "reviews": len(reviews), "novel": len(novel)})
+    print(f"Built site/: {len(notes)} notes, {len(music)} tracks, {len(reviews)} reviews, {len(novel)} chapters")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # webpage
 
-A minimal static site with three sections: math notes, music and book reviews.
+A minimal static site with four sections: math notes, music, book reviews and a serialised novel (Project 1).
 
 ## Adding things
 
@@ -13,6 +13,7 @@ the page's URL.
 | Math notes | `content/notes/NN-name.tex` | Uses `\title{}` and `\date{}`. An optional first line `% badge: Algebraic Geometry` sets the tag on the card. Theorem environments and `\newcommand` macros are supported. A `.md` file also works. |
 | Music | `content/music/NN-name.mp3` | Any of mp3, ogg, m4a, wav, flac, opus. Set the display title and tag in `content/site.json` under `"music"`; without that, the title comes from the file name and the tag shows the track length. |
 | Reviews | `content/reviews/NN-name.md` | Markdown with a header: `title`, `author`, and optional `badge`. |
+| Novel (Project 1) | `content/novel/NN-chapter-name.md` | Markdown with a header: `title`, and optional `badge` (for example `Volume 1`). The page heading becomes "Chapter N: title". The section name and description are in `content/site.json` under `"novel"`. |
 
 The home page text, your interests and the section descriptions are in
 `content/site.json`.
