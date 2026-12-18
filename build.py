@@ -131,9 +131,9 @@ def collect_music():
 # ---------------------------------------------------------------- pages
 def side(title, subtitle, about_html, extra="", back=None):
     b = f'<a class="btn btn-circle back" href="{back}" aria-label="Back">{ICON["back"]}</a>' if back else ""
+    sub = f"\n  <h2>{esc(subtitle)}</h2>" if subtitle else ""
     return f"""{b}<aside class="side">
-  <h1>{esc(title)}</h1>
-  <h2>{esc(subtitle)}</h2>
+  <h1>{esc(title)}</h1>{sub}
   <div class="about">{about_html}</div>{extra}
 </aside>"""
 
@@ -141,7 +141,8 @@ def side(title, subtitle, about_html, extra="", back=None):
 def home(counts):
     secs = CFG["sections"]
     intro = "".join(f"<p>{esc(p)}</p>" for p in CFG["intro"])
-    tags = '<div class="tags">' + "".join(f'<span class="badge">{esc(t)}</span>' for t in CFG["interests"]) + "</div>"
+    tags = ('<div class="tags">' + "".join(f'<span class="badge">{esc(t)}</span>' for t in CFG["interests"]) + "</div>"
+            if CFG.get("interests") else "")
     unit = {"notes": ("note", "notes"), "music": ("track", "tracks"), "reviews": ("review", "reviews")}
     cards = []
     for i, key in enumerate(["notes", "music", "reviews"], 1):
