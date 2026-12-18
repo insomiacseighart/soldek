@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Riemann Sphere — Umang</title>
+<link rel="preload" href="../assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="btn btn-ghost btn-square" href="../index.html" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
+  <button class="btn btn-outline" data-open-contents><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h12M3 12h12M3 18h12M19 6h2M19 12h2M19 18h2"/></svg>Contents</button>
+  <a class="btn btn-ghost btn-square" href="index.html" aria-label="Mathematics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></a>
+</nav>
+<dialog class="contents">
+  <button class="btn btn-ghost btn-circle close" style="width:32px;height:32px" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <h3>Mathematics</h3>
+  <a class="btn btn-ghost current" href="riemann-sphere.html"><span class="n">1</span>The Riemann Sphere</a>
+</dialog>
+<main class="reader">
+<article class="prose">
+<header><h1>The Riemann Sphere</h1><p class="byline">December 2026</p></header>
+<h2 data-number="1" id="why-compactify"><span
+class="header-section-number">1</span> Why compactify?</h2>
+<p>The complex plane <span class="math inline">\mathbb{C}</span> is not
+compact, and many statements about holomorphic functions become cleaner
+once we add a single point at infinity. The resulting space, the
+<em>Riemann sphere</em>, is the simplest compact Riemann surface and the
+first example of a complex projective variety.</p>
+<h2 data-number="2" id="two-charts"><span
+class="header-section-number">2</span> Two charts</h2>
+<div class="definition">
+<p><strong>Definition 1</strong>. The Riemann sphere is the set <span
+class="math inline">\widehat{\mathbb{C}} = \mathbb{C}\cup
+\{\infty\}</span> covered by the two open sets <span
+class="math inline">U_0 = \mathbb{C}</span> and <span
+class="math inline">U_1 = \widehat{\mathbb{C}} \setminus \{0\}</span>,
+with charts <span class="math display">\varphi_0(z) = z, \qquad
+\varphi_1(z) = \frac{1}{z}, \quad \varphi_1(\infty) = 0.</span></p>
+</div>
+<p>On the overlap <span class="math inline">U_0 \cap U_1 =
+\mathbb{C}^\times</span> the transition map is <span
+class="math inline">\varphi_1 \circ \varphi_0^{-1}(z) = 1/z</span>,
+which is holomorphic and has a holomorphic inverse. So <span
+class="math inline">\widehat{\mathbb{C}}</span> is a one-dimensional
+complex manifold.</p>
+<div class="remark">
+<p><em>Remark 2</em>. Equivalently, <span
+class="math inline">\widehat{\mathbb{C}} \cong \mathbb{P}^1 =
+(\mathbb{C}^2 \setminus \{0\})/\mathbb{C}^\times</span> via <span
+class="math inline">z \mapsto [z : 1]</span> and <span
+class="math inline">\infty \mapsto [1 : 0]</span>.</p>
+</div>
+<h2 data-number="3" id="meromorphic-functions-are-rational"><span
+class="header-section-number">3</span> Meromorphic functions are
+rational</h2>
+<p>A meromorphic function on <span
+class="math inline">\widehat{\mathbb{C}}</span> is the same thing as a
+holomorphic map <span class="math inline">f \colon \widehat{\mathbb{C}}
+\to \widehat{\mathbb{C}}</span> that is not identically <span
+class="math inline">\infty</span>.</p>
+<div class="theorem">
+<p><strong>Theorem 3</strong>. <em>Every meromorphic function on <span
+class="math inline">\widehat{\mathbb{C}}</span> is a rational function
+<span class="math inline">f(z) = p(z)/q(z)</span> with <span
+class="math inline">p, q \in \mathbb{C}[z]</span>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Since <span
+class="math inline">\widehat{\mathbb{C}}</span> is compact, <span
+class="math inline">f</span> has finitely many poles <span
+class="math inline">a_1, \dots, a_k</span> in <span
+class="math inline">\mathbb{C}</span>. Let <span
+class="math inline">P_j</span> be the principal part of <span
+class="math inline">f</span> at <span class="math inline">a_j</span>, a
+polynomial in <span class="math inline">(z - a_j)^{-1}</span>. Then
+<span class="math display">g = f - \sum_{j=1}^{k} P_j</span> is
+holomorphic on all of <span class="math inline">\mathbb{C}</span> and
+has at worst a pole at <span class="math inline">\infty</span>, so <span
+class="math inline">g</span> is a polynomial by Liouville’s theorem
+applied to <span class="math inline">g(z)/z^{n}</span> for large <span
+class="math inline">n</span>. Hence <span class="math inline">f = g +
+\sum_j P_j</span> is rational. ◻</p>
+</div>
+<h2 data-number="4" id="degree"><span
+class="header-section-number">4</span> Degree</h2>
+<div class="proposition">
+<p><strong>Proposition 4</strong>. <em>If <span class="math inline">f =
+p/q</span> is in lowest terms, every point of <span
+class="math inline">\widehat{\mathbb{C}}</span> has exactly <span
+class="math inline">\deg f = \max(\deg p, \deg q)</span> preimages,
+counted with multiplicity.</em></p>
+</div>
+<p>This is the simplest instance of a general fact: a non-constant
+holomorphic map between compact Riemann surfaces has a well-defined
+degree.</p>
+
+</article>
+<div class="pager"><a class="btn btn-soft" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Mathematics</span></a><span class="pos">Note 1</span><a class="btn btn-soft" href="../index.html"><span>Home</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a></div>
+</main>
+</body>
+</html>

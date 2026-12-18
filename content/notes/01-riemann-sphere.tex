@@ -1,0 +1,79 @@
+% badge: Complex Geometry
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+
+\title{The Riemann Sphere}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Why compactify?}
+
+The complex plane $\C$ is not compact, and many statements about holomorphic
+functions become cleaner once we add a single point at infinity. The resulting
+space, the \emph{Riemann sphere}, is the simplest compact Riemann surface and
+the first example of a complex projective variety.
+
+\section{Two charts}
+
+\begin{definition}
+The Riemann sphere is the set $\widehat{\C} = \C \cup \{\infty\}$ covered by
+the two open sets $U_0 = \C$ and $U_1 = \widehat{\C} \setminus \{0\}$, with
+charts
+\[
+  \varphi_0(z) = z, \qquad \varphi_1(z) = \frac{1}{z}, \quad \varphi_1(\infty) = 0.
+\]
+\end{definition}
+
+On the overlap $U_0 \cap U_1 = \C^\times$ the transition map is
+$\varphi_1 \circ \varphi_0^{-1}(z) = 1/z$, which is holomorphic and has a
+holomorphic inverse. So $\widehat{\C}$ is a one-dimensional complex manifold.
+
+\begin{remark}
+Equivalently, $\widehat{\C} \cong \PP^1 = (\C^2 \setminus \{0\})/\C^\times$ via
+$z \mapsto [z : 1]$ and $\infty \mapsto [1 : 0]$.
+\end{remark}
+
+\section{Meromorphic functions are rational}
+
+A meromorphic function on $\widehat{\C}$ is the same thing as a holomorphic map
+$f \colon \widehat{\C} \to \widehat{\C}$ that is not identically $\infty$.
+
+\begin{theorem}
+Every meromorphic function on $\widehat{\C}$ is a rational function
+$f(z) = p(z)/q(z)$ with $p, q \in \C[z]$.
+\end{theorem}
+
+\begin{proof}
+Since $\widehat{\C}$ is compact, $f$ has finitely many poles
+$a_1, \dots, a_k$ in $\C$. Let $P_j$ be the principal part of $f$ at $a_j$,
+a polynomial in $(z - a_j)^{-1}$. Then
+\[
+  g = f - \sum_{j=1}^{k} P_j
+\]
+is holomorphic on all of $\C$ and has at worst a pole at $\infty$, so $g$ is a
+polynomial by Liouville's theorem applied to $g(z)/z^{n}$ for large $n$.
+Hence $f = g + \sum_j P_j$ is rational.
+\end{proof}
+
+\section{Degree}
+
+\begin{proposition}
+If $f = p/q$ is in lowest terms, every point of $\widehat{\C}$ has exactly
+$\deg f = \max(\deg p, \deg q)$ preimages, counted with multiplicity.
+\end{proposition}
+
+This is the simplest instance of a general fact: a non-constant holomorphic map
+between compact Riemann surfaces has a well-defined degree.
+\end{document}

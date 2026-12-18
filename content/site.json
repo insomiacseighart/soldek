@@ -1,0 +1,17 @@
+{
+  "name": "Umang",
+  "tagline": "3rd year undergrad · IISc",
+  "intro": [
+    "Hello, I'm Umang, a third-year undergrad at IISc. I'm interested in mathematical physics, complex geometry and algebraic geometry.",
+    "I have a bunch of notes and a bunch of reviews, so feel free to use them!"
+  ],
+  "interests": ["Mathematical Physics", "Complex Geometry", "Algebraic Geometry"],
+  "sections": {
+    "notes":   {"title": "Mathematics",  "subtitle": "Expository notes", "label": "Note",   "about": "Notes on topics I have been learning, written to be read on the page."},
+    "music":   {"title": "Music",        "subtitle": "Recordings",       "label": "Track",  "about": "Things I have made. Press a track to play it."},
+    "reviews": {"title": "Book Reviews", "subtitle": "What I have read", "label": "Review", "about": "Books I have read and what I think of them."}
+  },
+  "music": {
+    "01-quiet-hours.mp3": {"title": "Quiet Hours", "badge": "Sample"}
+  }
+}
