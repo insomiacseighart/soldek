@@ -1,4 +1,4 @@
-# webpage
+# soldek
 
 A minimal static site with four sections: math notes, music, book reviews and a serialised novel (Project 1).
 
