@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homological Algebra — Umang Ravaiya</title>
+<link rel="preload" href="../assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="btn btn-ghost btn-square" href="../index.html" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
+  <button class="btn btn-outline" data-open-contents><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h12M3 12h12M3 18h12M19 6h2M19 12h2M19 18h2"/></svg>Contents</button>
+  <a class="btn btn-ghost btn-square" href="index.html" aria-label="Mathematics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></a>
+</nav>
+<dialog class="contents">
+  <button class="btn btn-ghost btn-circle close" style="width:32px;height:32px" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <h3>Mathematics</h3>
+  <a class="btn btn-ghost" href="riemann-sphere.html"><span class="n">1</span>The Riemann Sphere</a>
+<a class="btn btn-ghost current" href="homological-algebra.html"><span class="n">2</span>Homological Algebra</a>
+</dialog>
+<main class="reader">
+<article class="prose">
+<header><h1>Homological Algebra</h1></header>
+<p>Note that we study homological algebra to study how far things are
+from being “perfect”.</p>
+<p>For example, assume that we have vector spaces and maps <span
+class="math inline">V \xrightarrow{T} W \xrightarrow{U} Z</span>. Then
+if <span class="math inline">Uv = 0</span>, does there exist <span
+class="math inline">w \in V \mid Tw = v</span>?</p>
+<p>This is a basic question, but Hom algebra gives us the right
+framework to talk about them.</p>
+<div class="definition">
+<p><strong>Definition.</strong> A chain complex <span
+class="math inline">(C)</span> of (<span
+class="math inline">R</span>-modules) is a family of <span
+class="math inline">R</span>-modules <span
+class="math inline">\{C_n\}_{n \in \mathbb{Z}}</span>, along with <span
+class="math inline">\{d_n : C_n \to C_{n-1}\}_{n \in \mathbb{Z}}</span>,
+such that <span class="math inline">d_n^2 = 0, \ \forall n</span>.</p>
+</div>
+<p>We define <span class="math display">\begin{aligned} Z_n(C) &amp;=
+\ker d_n \\ B_n(C) &amp;= \operatorname{im} d_{n+1}
+\end{aligned}</span></p>
+<p>Since <span class="math inline">d_n^2 = 0</span>, we have that <span
+class="math inline">0 \subseteq B_n(C) \subseteq Z_n(C) \subseteq
+C_n</span>.</p>
+<p>But is <span class="math inline">Z_n(C) \overset{?}{\subseteq}
+B_n(C)</span>? This is what Hom algebra concerns.</p>
+<p><span class="math display">H_n(C) = \frac{Z_n(C)}{B_n(C)}</span> is
+called the <span class="math inline">n</span>-homology group.</p>
+<p>Now note that this category of chain complexes is indeed a
+category!</p>
+<p>The objects are of course the chain complexes, and the morphism is
+<span class="math inline">u : C \to D</span> such that we have <span
+class="math inline">\{u_n : C_n \to D_n\}</span> (<span
+class="math inline">R</span>-mod Hom) such that the below diagram
+commutes</p>
+<p><span class="math display">\begin{array}{ccccccccc}
+\rightarrow &amp; C_{n-1} &amp; \xleftarrow{\ d_n\ } &amp; C_n &amp;
+\xleftarrow{\ d_{n+1}\ } &amp; C_{n+1} &amp; \xleftarrow{\ d_{n+1}\ }
+&amp; C_{n+2} &amp; \cdots \\
+&amp; \big\downarrow {\scriptstyle u_{n-1}} &amp; &amp; \big\downarrow
+{\scriptstyle u_n} &amp; &amp; \big\downarrow {\scriptstyle u_{n+1}}
+&amp; &amp; \big\downarrow {\scriptstyle u_{n+2}} &amp; \\
+\leftarrow &amp; D_{n-1} &amp; \xleftarrow[\ \tilde d_n\ ]{} &amp; D_n
+&amp; \xleftarrow[\ \tilde d_{n+1}\ ]{} &amp; D_{n+1} &amp;
+\xleftarrow[\ \tilde d_{n+1}\ ]{} &amp; D_{n+2} &amp; \rightarrow
+\end{array}</span></p>
+<p>Now WTS that <span class="math inline">u_n(Z_n(C)) = Z_n(D)</span>.
+Indeed, let <span class="math inline">\alpha \in Z_n(C)</span>, then
+<span class="math display">\begin{aligned} d_n(\alpha) = 0
+&amp;\Rightarrow u_n(d_n \alpha) = 0 \\ &amp;\Rightarrow \tilde d_n(u_n
+\alpha) = 0 \\ &amp;\Rightarrow u_n \alpha \in Z_n(D)
+\end{aligned}</span></p>
+<p>Hence <span class="math inline">\operatorname{im}_{u_n}(Z_n(C))
+\subseteq Z_n(D)</span>. But similarly <span class="math inline">Z_n(D)
+\subseteq \operatorname{im}(Z_n(D))</span>, similarly for the
+boundaries.</p>
+<p>Not quite: only the first inclusion holds in general. It does work
+the same way for the boundaries: if <span class="math inline">\beta =
+d_{n+1}(\gamma) \in B_n(C)</span>, then <span
+class="math display">u_n(\beta) = u_n(d_{n+1}\gamma) = \tilde
+d_{n+1}(u_{n+1}\gamma) \in B_n(D),</span> so <span
+class="math inline">u_n(B_n(C)) \subseteq B_n(D)</span>. The reverse
+inclusions can fail for both. Take <span class="math inline">C =
+0</span>, and let <span class="math inline">D</span> have <span
+class="math inline">D_{n+1} = D_n = R \neq 0</span> with <span
+class="math inline">\tilde d_{n+1} = \mathrm{id}</span> and all other
+modules <span class="math inline">0</span>. Then <span
+class="math inline">Z_n(D) = B_n(D) = R</span>, but the image of <span
+class="math inline">u_n</span> is <span class="math inline">0</span>. So
+what we have is <span class="math display">u_n(Z_n(C)) \subseteq Z_n(D),
+\qquad u_n(B_n(C)) \subseteq B_n(D),</span> and not equality.</p>
+<p>Now note that we define <span class="math inline">H_n(C) \to
+H_n(D)</span> such that <span class="math inline">[\alpha] \mapsto [u_n
+\alpha]</span>. This is well defined because if <span
+class="math inline">\alpha&#39; - \alpha \in Z_n(C)</span>, then <span
+class="math display">u_n(\alpha&#39; - \alpha) \in Z_n(D) \Rightarrow
+[u_n \alpha&#39;] = [u_n \alpha].</span></p>
+<p>We can also check it’s an <span class="math inline">R</span>-mod
+Hom!</p>
+<p>Now we look at an example. Assume that <span
+class="math inline">C</span> is a chain complex <span
+class="math inline">\{C_n\}_{n \in \mathbb{Z}}</span>, then consider
+another chain complex with modules as <span
+class="math inline">\{\operatorname{Hom}_R(A, C_n)\}_{n \in
+\mathbb{Z}}</span>. Then note that if <span class="math inline">A =
+Z_n(C)</span> and <span class="math inline">H_n(\operatorname{Hom}_R(A,
+C)) = 0, \ \forall n \in \mathbb{Z}</span>, then <span
+class="math inline">Z_n(\tilde C) \subseteq B_n(\tilde C), \ \forall n
+\in \mathbb{Z}</span>.</p>
+<p>Hence WTS that <span class="math inline">Z_n(C) \subseteq
+B_n(C)</span>. Now if <span class="math inline">\alpha \in
+Z_n(C)</span>, then <span class="math inline">\exists\, \varphi \in
+\operatorname{Hom}_R(Z_n(C), C_n) \mid \varphi(\alpha) =
+\alpha</span>.</p>
+<p>Then <span class="math inline">\varphi \in
+Z_n(\operatorname{Hom}_R(A, C))</span>, hence <span
+class="math inline">\varphi = \tilde d_{n+1}(\psi)</span>.</p>
+<p>Hence we are done.</p>
+<p>In detail: write <span class="math inline">\tilde C =
+\operatorname{Hom}_R(A, C)</span>, whose differential is composition
+with that of <span class="math inline">C</span>, <span
+class="math display">\tilde d_n : \operatorname{Hom}_R(A, C_n) \to
+\operatorname{Hom}_R(A, C_{n-1}), \qquad \tilde d_n(f) = d_n \circ
+f.</span> This is a chain complex, since <span
+class="math inline">\tilde d_n \tilde d_{n+1}(f) = d_n \circ d_{n+1}
+\circ f = 0</span>. Fix <span class="math inline">n</span>, let <span
+class="math inline">A = Z_n(C)</span>, and take <span
+class="math inline">\varphi : Z_n(C) \to C_n</span> to be the inclusion,
+so <span class="math inline">\varphi(\alpha) = \alpha</span> for every
+<span class="math inline">\alpha \in Z_n(C)</span>. Then <span
+class="math display">\tilde d_n(\varphi)(\alpha) = d_n(\varphi(\alpha))
+= d_n(\alpha) = 0 \quad \text{for all } \alpha \in Z_n(C),</span> so
+<span class="math inline">\varphi \in Z_n(\tilde C)</span>. Since <span
+class="math inline">H_n(\tilde C) = 0</span>, we have <span
+class="math inline">Z_n(\tilde C) = B_n(\tilde C)</span>, so there is
+some <span class="math inline">\psi \in \operatorname{Hom}_R(Z_n(C),
+C_{n+1})</span> with <span class="math inline">\varphi = \tilde
+d_{n+1}(\psi) = d_{n+1} \circ \psi</span>. Now for any <span
+class="math inline">\alpha \in Z_n(C)</span>, <span
+class="math display">\alpha = \varphi(\alpha) = d_{n+1}(\psi(\alpha))
+\in \operatorname{im} d_{n+1} = B_n(C).</span> Hence <span
+class="math inline">Z_n(C) \subseteq B_n(C)</span>, that is, <span
+class="math inline">H_n(C) = 0</span>. If the hypothesis holds with
+<span class="math inline">A = Z_n(C)</span> for every <span
+class="math inline">n</span>, then <span class="math inline">H_n(C) =
+0</span> for every <span class="math inline">n</span>.</p>
+<p>Now note that a category is said to be an Ab-category if every Hom
+set <span class="math inline">\operatorname{Hom}(A, B)</span> has a
+structure of abelian group which is compatible with composition in a
+bilinear way.</p>
+<p>A category is said to be an additive category if it’s an Ab-category,
+and if it contains a zero object and co/products always exist.</p>
+<p>It’s obvious to see why the chain complex category is additive.</p>
+<p>Now note that <span class="math display">\bigoplus_{\alpha \in
+\mathcal{A}} H_n(A_\alpha) = H_n\Big(\bigoplus_{\alpha \in \mathcal{A}}
+A_\alpha\Big)</span></p>
+<p>Note that in an additive category, we define the kernel of a map
+<span class="math inline">f : A \to B</span> as follows:</p>
+<p>It’s any map <span class="math inline">i : T \to A</span> such that
+<span class="math inline">f \circ i = 0</span>, and for any <span
+class="math inline">\alpha : K \to A \mid f \circ \alpha = 0</span>, we
+have a unique <span class="math inline">g : K \to T \mid i \circ g =
+\alpha</span>.</p>
+<p>In diagram</p>
+<p><span class="math display">\begin{array}{ccccc}
+T &amp; \xrightarrow{\ i\ } &amp; A &amp; \xrightarrow{\ f\ } &amp; B \\
+&amp; {\scriptstyle \exists!\, g} \nwarrow &amp; \big\uparrow
+{\scriptstyle \alpha} &amp; &amp; \\
+&amp; &amp; K &amp; &amp;
+\end{array}</span></p>
+<p>And for the cokernel, the arrows are reversed.</p>
+<p>For any additive category, <span class="math inline">i : A \to
+B</span> is called monic if <span class="math inline">ig = 0 \Rightarrow
+g = 0</span>, for all <span class="math inline">g</span> (left
+cancellation). And <span class="math inline">f</span> is called epi if
+<span class="math inline">he = 0 \Rightarrow h = 0</span> (right
+cancellation).</p>
+<div class="definition">
+<p><strong>Definition.</strong> An additive category is called abelian
+if</p>
+<ol type="i">
+<li>Every morphism has a kernel and cokernel</li>
+<li>Every monic in <span class="math inline">\mathcal{A}</span> is the
+kernel of its cokernel</li>
+<li>Every epi is the cokernel of its kernel</li>
+</ol>
+</div>
+
+</article>
+<div class="pager"><a class="btn btn-soft" href="riemann-sphere.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Previous</span></a><span class="pos">Note 2</span><a class="btn btn-soft" href="../index.html"><span>Home</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a></div>
+</main>
+</body>
+</html>
